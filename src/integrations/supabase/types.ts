@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -82,6 +83,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body?: string
@@ -132,7 +134,9 @@ export type Database = {
           marketing_opt_in: boolean
           marketing_version: number
           updated_at: string
+          user_type: string | null
         }
+        ComputedFields: never
         Insert: {
           age_confirmed?: boolean
           created_at?: string
@@ -148,6 +152,7 @@ export type Database = {
           marketing_opt_in?: boolean
           marketing_version?: number
           updated_at?: string
+          user_type?: string | null
         }
         Update: {
           age_confirmed?: boolean
@@ -164,6 +169,7 @@ export type Database = {
           marketing_opt_in?: boolean
           marketing_version?: number
           updated_at?: string
+          user_type?: string | null
         }
         Relationships: []
       }
@@ -174,6 +180,7 @@ export type Database = {
           ip: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           at?: string
           id?: never
@@ -196,6 +203,7 @@ export type Database = {
           source_path: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -232,6 +240,7 @@ export type Database = {
           source: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           claim_token_hash?: string | null
           confidence: number
@@ -271,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -295,7 +305,7 @@ export type Database = {
         Returns: boolean
       }
       admin_click_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           last_click_at: string
           resource_id: string
