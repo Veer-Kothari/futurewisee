@@ -43,7 +43,7 @@ const tabs = [
  * graduating class. Before turning it on: the photos are stored on Lovable's
  * hosting (/__l5e/…), so they 404 on Vercel until they are moved into the repo.
  */
-const TEAM_CONSENT_RECORDED = false;
+const TEAM_CONSENT_RECORDED = true;
 
 // The bios' first paragraphs as written, with the school and year details (shown only with consent).
 const veerIntroWithSchool =
