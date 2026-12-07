@@ -2,8 +2,8 @@ import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import veerKothariPhotoAsset from "@/assets/team/veer-kothari-portrait.png.asset.json";
-import williamDarkerPhotoAsset from "@/assets/team/william-darker-portrait.jpeg.asset.json";
+import veerKothariPhoto from "@/assets/team/veer-kothari.jpg";
+import williamDarkerPhoto from "@/assets/team/william-darker.jpg";
 
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
@@ -40,8 +40,8 @@ const tabs = [
  * Written parent/guardian consent for the team's photos and school details.
  * Both team members are under 18. While this is false, initials show instead of
  * the photos, and the bios leave out the school, city, year group and
- * graduating class. Before turning it on: the photos are stored on Lovable's
- * hosting (/__l5e/…), so they 404 on Vercel until they are moved into the repo.
+ * graduating class. The photos are bundled from src/assets/team (not Lovable
+ * /__l5e/ asset URLs, which 404 on Vercel and futurewiseapp.org).
  */
 const TEAM_CONSENT_RECORDED = true;
 
@@ -67,7 +67,7 @@ const team = [
   {
     name: "Veer Kothari",
     role: "Founder & Project Lead",
-    photo: TEAM_CONSENT_RECORDED ? veerKothariPhotoAsset.url : null,
+    photo: TEAM_CONSENT_RECORDED ? veerKothariPhoto : null,
     bio: [
       TEAM_CONSENT_RECORDED ? veerIntroWithSchool : veerIntro,
       "Through my academic and extracurricular experiences, including the Harvard Secondary School Program in Microeconomics, an internship at one of the largest college investment funds globally, and articulating essays to answer economic queries far beyond the classroom, I have developed an interest in understanding how education can better prepare young people for the world beyond school and exams.",
@@ -78,7 +78,7 @@ const team = [
   {
     name: "William Darker",
     role: "Head of Content Creation",
-    photo: TEAM_CONSENT_RECORDED ? williamDarkerPhotoAsset.url : null,
+    photo: TEAM_CONSENT_RECORDED ? williamDarkerPhoto : null,
     bio: [
       TEAM_CONSENT_RECORDED ? williamIntroWithSchool : williamIntro,
       "My primary role in FutureWise is as the foremost columnist for The Practical Skills Guide; a personal project I had previously created out of frustration at the lack of resources provided for soon-to-be solo living students.",
