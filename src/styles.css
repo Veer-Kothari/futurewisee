@@ -8,6 +8,7 @@
 @import "@fontsource/inter/600.css";
 @import "@fontsource/poppins/600.css";
 @import "@fontsource/poppins/700.css";
+@import "@fontsource/barlow-condensed/600.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -221,6 +222,12 @@
   background-image: linear-gradient(110deg, var(--navy), var(--blue));
   background-clip: text;
   color: transparent;
+}
+
+/* "By Students at British School Muscat" under the wordmark: a condensed
+   sans close to the British School Muscat logo lettering. */
+@utility font-school {
+  font-family: "Barlow Condensed", var(--font-sans);
 }
 
 @utility wordmark-inverse {

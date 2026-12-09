@@ -5,8 +5,9 @@ import type { IndustrySlug } from "@/lib/content-schema";
  * "Industry Cheat Sheet" part of Veer's collated document ("FutureWise Industry
  * Insights Collated FINAL"), copied into ./industries/<slug>.md.
  *
- * Hidden on purpose: the expert interview parts (Meet the Expert, Questions for
- * the Expert and Final Advice) and the template's instructions to the writer.
+ * Hidden on purpose: the template's instructions to the writer, and expert
+ * names and biographies. Expert Q&As are added only as anonymous answers
+ * (the Finance sheet has two, copied from Veer's "FW Q&A" Google Docs).
  * Each sheet's "Useful Resources" list is kept at the end of the article; the
  * page's Useful Links panel (src/data/resources.ts) is a separate list.
  *
@@ -18,7 +19,7 @@ const articles: Record<IndustrySlug, { published: boolean; updated: string }> = 
   law: { published: true, updated: "2026-10-30" },
   entrepreneurship: { published: true, updated: "2026-10-30" },
   "investment-banking-and-trading": { published: true, updated: "2026-10-30" },
-  "other-finance": { published: true, updated: "2026-10-30" },
+  "other-finance": { published: true, updated: "2026-12-09" },
   tax: { published: true, updated: "2026-10-30" },
   economics: { published: true, updated: "2026-10-30" },
   operations: { published: true, updated: "2026-10-30" },
