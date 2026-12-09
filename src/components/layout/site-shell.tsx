@@ -56,23 +56,8 @@ const siteMapLinks: NavChild[] = [
 
 function Wordmark({ inverse = false }: { inverse?: boolean }) {
   return (
-    <span className="inline-flex flex-col items-start leading-none">
-      <span
-        className={cn(
-          "wordmark text-[1.55rem] font-bold leading-tight",
-          inverse && "wordmark-inverse",
-        )}
-      >
-        FutureWise
-      </span>
-      <span
-        className={cn(
-          "font-school mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em]",
-          inverse ? "text-background/80" : "text-navy",
-        )}
-      >
-        By Students at British School Muscat
-      </span>
+    <span className={cn("wordmark text-[1.55rem] font-bold", inverse && "wordmark-inverse")}>
+      FutureWise
     </span>
   );
 }
