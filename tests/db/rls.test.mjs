@@ -345,6 +345,7 @@ if (files.length === 0) {
         "id",
         "age_confirmed",
         "user_type",
+        "school",
         "marketing_opt_in",
         "mailchimp_synced_at",
         "mailchimp_survey_tagged",
@@ -906,6 +907,45 @@ if (files.length === 0) {
         await constraint("update public.profiles set user_type='other' where id=$1", [A]);
       },
     );
+    await t.test("school: kept for students only, trimmed and capped; never required", async () => {
+      const cases = [
+        ["student", "  British School Muscat  ", "British School Muscat"],
+        ["student", "x".repeat(200), "x".repeat(120)],
+        ["student", "   ", null],
+        ["student", undefined, null],
+        ["parent", "Some School", null],
+        ["organization", "Some School", null],
+        [undefined, "Some School", null],
+      ];
+      for (const [index, [type, school, stored]] of cases.entries()) {
+        const id = `00000000-0000-4000-8000-0000000003${String(index).padStart(2, "0")}`;
+        await signup(id, `school${index}@example.org`, {
+          age_confirmed: true,
+          user_type: type,
+          school,
+        });
+        const row = (await db.query("select school from public.profiles where id=$1", [id]))
+          .rows[0];
+        assert.equal(row.school, stored, JSON.stringify([type, school]));
+      }
+      // A non-student row can't hold a school, even when written by a server key.
+      await constraint("update public.profiles set school='X' where id=$1", [A]);
+      // Members read their own school; others' stay hidden by RLS.
+      const own = await queryAs(
+        "authenticated",
+        "00000000-0000-4000-8000-000000000300",
+        "select school from public.profiles where id=$1",
+        ["00000000-0000-4000-8000-000000000300"],
+      );
+      assert.equal(own.rows[0].school, "British School Muscat");
+      const others = await queryAs(
+        "authenticated",
+        A,
+        "select school from public.profiles where id=$1",
+        ["00000000-0000-4000-8000-000000000300"],
+      );
+      assert.deepEqual(others.rows, []);
+    });
     await t.test("visitors can't call the role helper; signed-in users can", async () => {
       await denied("anon", null, "select public.has_role($1::uuid, 'admin')", [ADMIN]);
       const own = await queryAs(

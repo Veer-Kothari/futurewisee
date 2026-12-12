@@ -21,6 +21,10 @@ export type Profile = {
   age_confirmed: boolean;
   mailchimp_member: boolean;
   mailchimp_synced_choice: boolean | null;
+  /** null for accounts made before the question existed. */
+  user_type: string | null;
+  /** Students only (Dec 2026); null for everyone else. */
+  school: string | null;
   created_at: string;
 };
 
@@ -153,7 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         supabase
           .from("profiles")
           .select(
-            "id, full_name, marketing_opt_in, age_confirmed, mailchimp_member, mailchimp_synced_choice, created_at",
+            "id, full_name, marketing_opt_in, age_confirmed, mailchimp_member, mailchimp_synced_choice, user_type, school, created_at",
           )
           .eq("id", session.user.id)
           .maybeSingle(),

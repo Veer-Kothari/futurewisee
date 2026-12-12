@@ -36,6 +36,7 @@ export function SignupsPanel() {
       signups.map((row) => ({
         ...row,
         user_type: userTypeLabel(row.user_type),
+        school: row.school ?? "",
         email_confirmed: row.email_confirmed ? "Yes" : "No",
         email_updates: row.email_updates ? "Yes" : "No",
       })),
@@ -44,6 +45,7 @@ export function SignupsPanel() {
         ["name", "Name"],
         ["email", "Email"],
         ["user_type", "Type"],
+        ["school", "School"],
         ["email_confirmed", "Email confirmed"],
         ["email_updates", "Email updates"],
       ],
@@ -79,12 +81,13 @@ export function SignupsPanel() {
         </Button>
       </div>
       <div className="overflow-x-auto border border-border">
-        <table className="w-full min-w-[40rem] text-left text-sm">
+        <table className="w-full min-w-[48rem] text-left text-sm">
           <thead className="bg-light-grey text-xs text-charcoal/75">
             <tr>
               <th className="p-3 font-semibold">Name</th>
               <th className="p-3 font-semibold">Email</th>
               <th className="p-3 font-semibold">Type</th>
+              <th className="p-3 font-semibold">School</th>
               <th className="p-3 font-semibold">Signed up</th>
               <th className="p-3 font-semibold">Confirmed</th>
               <th className="p-3 font-semibold">Email updates</th>
@@ -96,6 +99,7 @@ export function SignupsPanel() {
                 <td className="p-3 font-medium text-navy">{row.name || "—"}</td>
                 <td className="p-3">{row.email}</td>
                 <td className="p-3">{userTypeLabel(row.user_type) || "—"}</td>
+                <td className="p-3">{row.school || "—"}</td>
                 <td className="p-3 whitespace-nowrap">{formatDate(row.signed_up)}</td>
                 <td className="p-3">{row.email_confirmed ? "Yes" : "No"}</td>
                 <td className="p-3">{row.email_updates ? "Yes" : "No"}</td>

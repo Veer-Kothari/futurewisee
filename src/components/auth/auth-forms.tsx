@@ -40,7 +40,9 @@ export function authErrorMessage(error: AuthError | Error | null | undefined): s
   return "That didn't work. Please try again.";
 }
 
-type FieldErrors = Partial<Record<"name" | "email" | "password" | "userType" | "age", string>>;
+type FieldErrors = Partial<
+  Record<"name" | "email" | "password" | "userType" | "school" | "age", string>
+>;
 
 function FieldError({ id, message }: { id: string; message: string | undefined }) {
   if (!message) return null;
@@ -68,14 +70,14 @@ function FormAlert({ message }: { message: string }) {
 export type SignUpOutcome = { needsConfirmation: boolean; email: string };
 
 /**
- * Create an account: name, email, password, who they are (student, parent or
- * organization), the age confirmation (16+, or a parent/guardian agreed — also
+ * Become a FutureWise member (an account): name, email, password, who they are
+ * (student, parent or organization), their school if they're a student, the age confirmation (16+, or a parent/guardian agreed — also
  * enforced by the database) and an optional email-updates choice. `beforeSignUp` lets the survey save its answers first.
  * `emailUpdates="included"` (Get Involved): signing up is joining the email
  * list, so the choice isn't offered and the page says so above the form.
  */
 export function SignUpForm({
-  submitLabel = "Create account",
+  submitLabel = "Become a member",
   emailUpdates = "optional",
   beforeSignUp,
   onSuccess,
@@ -95,6 +97,7 @@ export function SignUpForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userType, setUserType] = useState<UserType | null>(null);
+  const [school, setSchool] = useState("");
   const [age, setAge] = useState(false);
   const [marketing, setMarketing] = useState(emailUpdates === "included");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -110,6 +113,7 @@ export function SignUpForm({
     email: useRef<HTMLInputElement>(null),
     password: useRef<HTMLInputElement>(null),
     userType: useRef<HTMLInputElement>(null),
+    school: useRef<HTMLInputElement>(null),
     age: useRef<HTMLInputElement>(null),
   };
 
@@ -120,6 +124,10 @@ export function SignUpForm({
     if (!EMAIL.test(email.trim())) next.email = "Enter a valid email address.";
     if (password.length < MIN_PASSWORD) next.password = `Use at least ${MIN_PASSWORD} characters.`;
     if (!userType) next.userType = "Choose the option that describes you.";
+    else if (userType === "student") {
+      if (!school.trim()) next.school = "Enter the name of your school.";
+      else if (school.trim().length > 120) next.school = "Use 120 characters or fewer.";
+    }
     if (!age) next.age = "Please confirm this to create an account.";
     return next;
   }
@@ -129,7 +137,7 @@ export function SignUpForm({
     const found = validate();
     setErrors(found);
     setFormError("");
-    const first = (["name", "email", "password", "userType", "age"] as const).find(
+    const first = (["name", "email", "password", "userType", "school", "age"] as const).find(
       (key) => found[key],
     );
     if (first) {
@@ -159,6 +167,7 @@ export function SignUpForm({
           data: {
             full_name: name.trim(),
             user_type: userType,
+            school: userType === "student" ? school.trim() : null,
             age_confirmed: true,
             marketing_opt_in: marketing,
           },
@@ -263,6 +272,25 @@ export function SignUpForm({
         <FieldError id={`${id}-userType-error`} message={errors.userType} />
       </fieldset>
 
+      {userType === "student" ? (
+        <div className="space-y-2">
+          <Label htmlFor={`${id}-school`}>School</Label>
+          <Input
+            ref={refs.school}
+            id={`${id}-school`}
+            autoComplete="organization"
+            required
+            maxLength={120}
+            value={school}
+            onChange={(event) => setSchool(event.target.value)}
+            aria-invalid={Boolean(errors.school)}
+            aria-describedby={describedBy("school")}
+            className="h-11"
+          />
+          <FieldError id={`${id}-school-error`} message={errors.school} />
+        </div>
+      ) : null}
+
       <div className="space-y-1">
         <label
           htmlFor={`${id}-age`}
@@ -303,7 +331,7 @@ export function SignUpForm({
       ) : null}
 
       <p className="text-sm leading-6 text-charcoal/65">
-        By creating an account you agree to the{" "}
+        By becoming a member you agree to the{" "}
         <Link to="/terms-of-use" className="underline">
           Terms of Use
         </Link>{" "}

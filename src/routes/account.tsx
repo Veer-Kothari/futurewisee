@@ -1,7 +1,7 @@
 import { Link, createFileRoute, getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { AccountsUnavailable } from "@/components/auth/auth-card";
+import { AccountsUnavailable, MembershipEyebrow } from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,13 +16,14 @@ import { formatDate } from "@/lib/content";
 import { fetchAll } from "@/lib/fetch-all";
 import { privateHead } from "@/lib/seo";
 import { getSupabase } from "@/lib/supabase/client";
+import { userTypeLabel } from "@/lib/user-type";
 
 const rootApi = getRouteApi("__root__");
 
 export const Route = createFileRoute("/account")({
   validateSearch: (search: Record<string, unknown>): { welcome?: 1 } =>
     search["welcome"] === 1 || search["welcome"] === "1" ? { welcome: 1 } : {},
-  head: () => privateHead("Your account"),
+  head: () => privateHead("Your membership"),
   component: AccountPage,
 });
 
@@ -47,7 +48,7 @@ function AccountPage() {
   if (auth.status === "loading") {
     return (
       <div className="site-container py-24">
-        <h1 className="text-3xl font-bold text-navy">Your account</h1>
+        <h1 className="text-3xl font-bold text-navy">Your membership</h1>
         <p role="status" className="mt-4 text-charcoal/75">
           Loading your account…
         </p>
@@ -57,7 +58,7 @@ function AccountPage() {
   if (auth.status === "unavailable") {
     return (
       <div className="site-container max-w-2xl py-24">
-        <h1 className="mb-6 text-3xl font-bold text-navy">Your account</h1>
+        <h1 className="mb-6 text-3xl font-bold text-navy">Your membership</h1>
         <AccountsUnavailable />
       </div>
     );
@@ -65,7 +66,7 @@ function AccountPage() {
   if (auth.status === "signed-out" || !auth.session) {
     return (
       <section className="site-container max-w-2xl py-24">
-        <h1 className="text-3xl font-bold text-navy">Your account</h1>
+        <h1 className="text-3xl font-bold text-navy">Your membership</h1>
         <p className="mt-4 text-charcoal/80">Log in to see your account.</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           <Link to="/login" search={{ redirect: "/account" }} className="text-link">
@@ -83,12 +84,14 @@ function AccountPage() {
     <>
       <section className="page-intro">
         <div className="site-container py-14 sm:py-16">
-          <h1 className="text-3xl font-bold text-navy sm:text-4xl">Your account</h1>
+          <MembershipEyebrow />
+          <h1 className="text-3xl font-bold text-navy sm:text-4xl">Your membership</h1>
           {welcome ? (
             <p role="status" className="mt-4 border-l-2 border-blue bg-light-blue p-4 text-navy">
-              Your email is confirmed. Welcome to FutureWise.
+              Your email is confirmed. Welcome, you're now a FutureWise member.
             </p>
           ) : null}
+          <MemberCard />
           {auth.isAdmin ? (
             <p className="mt-4 text-sm text-charcoal/75">
               You can edit the blog and Industry Insights.{" "}
@@ -107,6 +110,30 @@ function AccountPage() {
         <DataSection canDelete={integrations.accounts} />
       </div>
     </>
+  );
+}
+
+/** The member's own summary: name, who they are (and school) and since when. */
+function MemberCard() {
+  const { profile, session } = useAuth();
+  if (!profile) return null;
+  const role = userTypeLabel(profile.user_type);
+  const detail = [role, profile.school].filter(Boolean).join(" · ");
+  const since = new Date(profile.created_at).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  });
+  return (
+    <div className="mt-6 max-w-md border border-border border-l-4 border-l-navy bg-background p-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue">
+        FutureWise Member
+      </p>
+      <p className="mt-2 text-lg font-semibold text-navy">
+        {profile.full_name || session?.user.email}
+      </p>
+      {detail ? <p className="mt-1 text-sm text-charcoal/80">{detail}</p> : null}
+      <p className="mt-3 text-xs text-charcoal/65">Member since {since}</p>
+    </div>
   );
 }
 
@@ -327,7 +354,7 @@ function DataSection({ canDelete }: { canDelete: boolean }) {
       const [profile, responses, clicks] = await Promise.all([
         supabase
           .from("profiles")
-          .select("full_name, user_type, marketing_opt_in, age_confirmed, created_at")
+          .select("full_name, user_type, school, marketing_opt_in, age_confirmed, created_at")
           .eq("id", userId)
           .maybeSingle()
           .then(({ data, error }) => {

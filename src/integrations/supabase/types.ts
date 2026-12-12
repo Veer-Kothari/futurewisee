@@ -134,6 +134,7 @@ export type Database = {
           marketing_opt_in: boolean
           marketing_version: number
           updated_at: string
+          school: string | null
           user_type: string | null
         }
         ComputedFields: never
@@ -152,6 +153,7 @@ export type Database = {
           marketing_opt_in?: boolean
           marketing_version?: number
           updated_at?: string
+          school?: string | null
           user_type?: string | null
         }
         Update: {
@@ -169,6 +171,7 @@ export type Database = {
           marketing_opt_in?: boolean
           marketing_version?: number
           updated_at?: string
+          school?: string | null
           user_type?: string | null
         }
         Relationships: []

@@ -1,7 +1,11 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
-import { AccountsUnavailable } from "@/components/auth/auth-card";
+import {
+  AccountsUnavailable,
+  MembershipEyebrow,
+  MembershipPerks,
+} from "@/components/auth/auth-card";
 import { SignUpForm } from "@/components/auth/auth-forms";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
@@ -68,12 +72,16 @@ function GetInvolvedPage() {
 
         {step === "intro" ? (
           <div className="space-y-6">
-            {heading("Before we start.")}
+            <div>
+              <MembershipEyebrow />
+              {heading("Become a FutureWise member.")}
+            </div>
             <p className="text-charcoal/80">
               FutureWise is a platform built for high school students in Oman. We're just getting
               started, so to stay in touch and get the latest industry guides, practical content and
-              ways you can get involved, please use this form to sign up.
+              ways you can get involved, join us as a FutureWise member.
             </p>
+            <MembershipPerks />
             <p className="text-charcoal/80">
               Feel free to share this with your friends. If you are a partner, please reach out to
               us through our{" "}
@@ -96,9 +104,10 @@ function GetInvolvedPage() {
         ) : step === "signup" ? (
           <div className="space-y-6">
             <div>
-              {heading("Complete your sign up.")}
+              <MembershipEyebrow />
+              {heading("Complete your membership.")}
               <p className="mt-3 text-charcoal/80">
-                By signing up, you acknowledge that you will receive updates and emails with
+                By becoming a member, you acknowledge that you will receive updates and emails with
                 FutureWise content, resources and partner information, in line with our{" "}
                 <Link to="/privacy-policy" className="font-semibold text-navy underline">
                   Privacy Policy
@@ -110,22 +119,22 @@ function GetInvolvedPage() {
               <AccountsUnavailable />
             ) : auth.status === "signed-in" ? (
               <p className="border-l-2 border-blue bg-light-blue p-4 text-sm leading-6 text-navy">
-                You're already signed up. Manage your email updates on{" "}
+                You're already a member. Manage your email updates on{" "}
                 <Link to="/account" className="font-semibold underline">
-                  your account page
+                  your member page
                 </Link>
                 .
               </p>
             ) : (
               <SignUpForm
                 emailUpdates="included"
-                submitLabel="Sign up"
+                submitLabel="Become a member"
                 onSuccess={({ needsConfirmation }) =>
                   setStep(needsConfirmation ? "check-email" : "done")
                 }
                 footer={
                   <p className="border-t border-border pt-5 text-sm text-charcoal/80">
-                    Already have an account?{" "}
+                    Already a member?{" "}
                     <Link
                       to="/login"
                       search={{ redirect: "/account" }}
@@ -147,15 +156,18 @@ function GetInvolvedPage() {
           </div>
         ) : step === "check-email" ? (
           <div className="space-y-6">
-            {heading("Check your inbox.")}
+            {heading("Confirm your membership.")}
             <p className="text-charcoal/80">
-              We've sent you an email. Open the link in it to confirm your address and finish
-              signing up. If it doesn't arrive in a few minutes, check your spam folder.
+              We've sent you an email. Open the link in it to confirm your address and activate your
+              membership. If it doesn't arrive in a few minutes, check your spam folder.
             </p>
           </div>
         ) : (
           <div className="space-y-6">
-            {heading("You're signed up.")}
+            <div>
+              <MembershipEyebrow />
+              {heading("You're a FutureWise member.")}
+            </div>
             <p className="text-charcoal/80">
               Welcome to FutureWise. Look out for a short email asking you to confirm your email
               updates.
