@@ -61,8 +61,9 @@ function ResourcesPage() {
         <div className="site-container py-16 sm:py-24">
           <h1 className="text-4xl font-bold text-navy sm:text-5xl lg:text-6xl">Resources</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-charcoal/80">
-            Fifty-two external resources selected for students in Oman, covering career research,
-            financial literacy, practical skills, and local opportunities.
+            {resources.length} external resources selected for students in Oman, covering career
+            research, financial literacy, practical skills, and local opportunities. Some appear in
+            more than one section.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-charcoal/70">
             {hasReferralLinks
@@ -128,6 +129,30 @@ function SectionLink({
   );
 }
 
+// Fallback initials behind each logo: one letter per word (up to two), so
+// Notion reads "N" and Google Forms "GF", with a few curated exceptions.
+const curatedMonograms: Record<string, string> = {
+  airtable: "AT",
+  "microsoft-365": "365",
+  "central-bank-of-oman-licensed-banks": "CBO",
+  "central-bank-of-oman-financial-system": "CBO",
+  "central-bank-of-oman-financial-awareness": "CBO",
+  "central-bank-of-oman": "CBO",
+};
+
+function monogram(resource: Resource): string {
+  const curated = curatedMonograms[resource.id];
+  if (curated) return curated;
+  const words = resource.name
+    .split(/[\s—–&-]+/)
+    .filter((word) => /^[A-Za-z0-9]/.test(word) && !["of", "and", "the"].includes(word));
+  return words
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
 function ResourceCard({ resource }: { resource: Resource }) {
   const logoUrl = resourceLogos[resource.id];
   const visibleUrl = new URL(resource.url).hostname.replace(/^www\./, "");
@@ -139,7 +164,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
     <article className="flex h-full flex-col border border-border bg-background p-6">
       <div className="flex items-center gap-4">
         <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden border border-border bg-light-grey text-sm font-bold text-navy">
-          <span aria-hidden="true">{resource.name.slice(0, 2).toUpperCase()}</span>
+          <span aria-hidden="true">{monogram(resource)}</span>
           {logoUrl ? (
             <img
               src={logoUrl}

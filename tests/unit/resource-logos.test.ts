@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { resources } from "../../src/data/resources.ts";
+import { allResources } from "../../src/data/resources.ts";
 
 const dir = fileURLToPath(new URL("../../src/assets/resource-logos/", import.meta.url));
 const files = readdirSync(dir);
-const ids = new Set(resources.map((resource) => resource.id));
+const ids = new Set(allResources.map((resource) => resource.id));
 const idOf = (name: string) => name.replace(/\.(?:png|ico|jpe?g|webp)(?:\.asset\.json)?$/, "");
 
 test("every logo file belongs to a resource", () => {

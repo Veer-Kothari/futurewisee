@@ -1,3 +1,4 @@
+import { isBrokenLink } from "./broken-links.ts";
 import type { IndustrySlug } from "@/lib/content-schema";
 
 export type ResourceSection =
@@ -30,7 +31,12 @@ export const resourceSections: ResourceSection[] = [
   "Skill Building",
 ];
 
-export const resources: Resource[] = [
+/**
+ * Every resource in Veer's sheet. Ones whose address no longer works
+ * (broken-links.ts) stay here but are left out of `resources`, so no card or
+ * Useful Links entry shows without a link (bug hunt, 17 Dec 2026).
+ */
+export const allResources: Resource[] = [
   {
     id: "notion",
     name: "Notion",
@@ -420,15 +426,16 @@ export const resources: Resource[] = [
     category: "Insurance — Oman",
     sections: ["Oman-Specific", "Financial Literacy"],
     industries: ["other-finance", "economics"],
-    url: "https://www.arabiafalcon.com/",
+    url: "https://afic.om/",
   },
   {
     id: "orient-insurance",
     name: "Orient Insurance",
-    description: "An insurance provider operating in Oman and other regional markets.",
+    description:
+      "A regional insurer operating in Oman and other Gulf markets. The link goes to its main UAE website.",
     category: "Insurance — Oman",
     sections: ["Oman-Specific", "Financial Literacy"],
-    industries: ["other-finance", "tax", "economics"],
+    industries: ["other-finance", "economics"],
     url: "https://www.insuranceuae.com/",
   },
   {
@@ -448,8 +455,8 @@ export const resources: Resource[] = [
       "An international insurance provider with an Oman presence offering general insurance products.",
     category: "Insurance — Oman",
     sections: ["Oman-Specific", "Financial Literacy"],
-    industries: ["other-finance", "tax", "economics"],
-    url: "https://www.newindia.co.in/",
+    industries: ["other-finance", "economics"],
+    url: "https://www.newindiaoman.com/",
   },
   {
     id: "oman-vision-2040",
@@ -545,7 +552,7 @@ export const resources: Resource[] = [
     category: "Financial Education",
     sections: ["Financial Literacy"],
     industries: ["investment-banking-and-trading", "other-finance", "economics"],
-    url: "https://fsa.gov.om/",
+    url: "https://fsa.gov.om/Sector/Index/3",
   },
   {
     id: "coursera",
@@ -638,6 +645,9 @@ export const resources: Resource[] = [
     url: "https://www.khanacademy.org/",
   },
 ];
+
+/** The resources shown on the site: every one with a working address. */
+export const resources: Resource[] = allResources.filter((resource) => !isBrokenLink(resource.url));
 
 /**
  * Shown on the Resources page and every Useful Links panel (tutor's wording,

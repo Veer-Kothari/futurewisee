@@ -262,8 +262,9 @@ function Index() {
               Resources directory
             </h2>
             <p className="mt-4 text-lg leading-7 text-charcoal/75">
-              Fifty-two external resources selected for students in Oman, covering career research,
-              financial literacy, practical skills, and local opportunities.
+              {resources.length} external resources selected for students in Oman, covering career
+              research, financial literacy, practical skills, and local opportunities. Some appear
+              in more than one section.
             </p>
             <Link to="/resources" className="text-link mt-6">
               Browse all resources

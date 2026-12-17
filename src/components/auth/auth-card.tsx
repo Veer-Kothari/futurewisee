@@ -38,9 +38,18 @@ export function MembershipPerks() {
     <div className="border-l-2 border-navy bg-light-blue px-4 py-4 sm:px-5">
       <p className="text-sm font-semibold text-navy">Membership is free. As a member you get:</p>
       <ul className="mt-2 space-y-1.5 text-sm leading-6 text-charcoal/85">
-        <li>– New Industry Insights guides and practical content as they're published</li>
-        <li>– Ways to get involved with FutureWise</li>
-        <li>– Your own member page to manage your email choices and your data</li>
+        <li className="flex gap-2">
+          <span aria-hidden="true">–</span>
+          <span>New Industry Insights guides and practical content as they're published</span>
+        </li>
+        <li className="flex gap-2">
+          <span aria-hidden="true">–</span>
+          <span>Ways to get involved with FutureWise</span>
+        </li>
+        <li className="flex gap-2">
+          <span aria-hidden="true">–</span>
+          <span>Your own member page to manage your email choices and your data</span>
+        </li>
       </ul>
     </div>
   );

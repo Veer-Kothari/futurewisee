@@ -119,13 +119,13 @@ function DesktopNavItem({ item }: { item: NavItem }) {
   );
 }
 
-/** "Log in" for visitors, "Account" when signed in; nothing when accounts aren't connected. */
+/** "Log in" for visitors (and while loading), "Account" when signed in; nothing when accounts aren't connected. */
 function AccountButton({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   const { status } = useAuth();
   if (status === "unavailable") return null;
-  if (status === "loading") {
-    return <span aria-hidden="true" className={cn("inline-block h-11 w-[5.5rem]", className)} />;
-  }
+  // While the session is still being checked (and in the server-rendered page)
+  // show "Log in", so every page's header has it from the first paint; it turns
+  // into "Account" once a signed-in session is found.
   const signedIn = status === "signed-in";
   return (
     <Button

@@ -24,3 +24,12 @@ test("every industry page has Useful Links, in the resources sheet's order", () 
     );
   }
 });
+
+test("resources whose address no longer works are not shown anywhere", async () => {
+  const { allResources } = await import("../../src/data/resources.ts");
+  const { isBrokenLink } = await import("../../src/data/broken-links.ts");
+  const hidden = allResources.filter((resource) => isBrokenLink(resource.url)).map((r) => r.id);
+  assert.ok(hidden.length > 0);
+  for (const resource of resources) assert.ok(!hidden.includes(resource.id), resource.id);
+  for (const resource of resources) assert.ok(!isBrokenLink(resource.url), resource.id);
+});

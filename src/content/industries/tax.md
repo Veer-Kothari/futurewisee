@@ -99,7 +99,7 @@ Students can begin by learning accounting fundamentals, practising spreadsheet a
 ## Leading Firms and Organisations
 
 - **Professional services firms:** The Big Four accounting firms operating in Oman, which include PwC, EY, Deloitte, and KPMG, along with specialised tax and legal advisory practices.
-- **Oman authorities:** The Oman Tax Authority ([tax.gov.om](https://www.tax.gov.om)).
+- **Oman authorities:** The Oman Tax Authority ([taxoman.gov.om](https://tms.taxoman.gov.om/portal/web/taxportal/home)).
 - **Corporate employers:** Major energy corporations, financial institutions, and telecommunications companies that maintain dedicated in-house tax departments.
 
 ## Example Career Progression
@@ -118,6 +118,6 @@ The traditional pathway begins as a Tax Associate, moving up to Senior Associate
 
 ## Useful Resources
 
-- [Oman Tax Authority](https://www.tax.gov.om)
+- [Oman Tax Authority](https://tms.taxoman.gov.om/portal/web/taxportal/home)
 - [International Bureau of Fiscal Documentation](https://www.ibfd.org)
 - [OECD Tax Policy Guidelines](https://www.oecd.org/tax)
