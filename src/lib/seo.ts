@@ -177,4 +177,8 @@ export const staticRoutes = [
   "/get-involved",
   "/privacy-policy",
   "/terms-of-use",
+  "/ar",
+  "/ar/vision-2040",
+  "/ar/industries",
+  "/ar/about",
 ];

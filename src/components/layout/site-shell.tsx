@@ -6,6 +6,8 @@ import { Analytics } from "@/components/analytics/analytics";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
+import { ArabicShell } from "@/components/layout/arabic-shell";
+import { arabicFor, isArabicPath } from "@/content/arabic";
 import { menuIndustries } from "@/data/industries";
 import { site } from "@/data/site";
 import { useAuth } from "@/lib/auth";
@@ -188,6 +190,33 @@ function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
   );
 }
 
+/** The switch to the Arabic section (the page closest to this one). */
+function ArabicLink({
+  pathname,
+  className,
+  onNavigate,
+}: {
+  pathname: string;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link
+      to={arabicFor(pathname)}
+      lang="ar"
+      hrefLang="ar"
+      aria-label="العربية — Arabic"
+      onClick={onNavigate}
+      className={cn(
+        "arabic inline-flex min-h-11 items-center px-3 text-base font-semibold text-navy hover:bg-light-blue",
+        className,
+      )}
+    >
+      العربية
+    </Link>
+  );
+}
+
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -240,6 +269,7 @@ function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ArabicLink pathname={pathname} />
             <AccountButton className="hidden md:inline-flex" />
             <Button asChild variant="survey" size="pill" className="hidden sm:inline-flex">
               <Link to="/get-involved">Get Involved</Link>
@@ -396,6 +426,8 @@ export function SiteShell({
   children: ReactNode;
   newsletter?: boolean;
 }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (isArabicPath(pathname)) return <ArabicShell>{children}</ArabicShell>;
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <a

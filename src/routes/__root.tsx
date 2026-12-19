@@ -3,6 +3,7 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -10,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteShell } from "@/components/layout/site-shell";
+import { isArabicPath } from "@/content/arabic";
 import { NotFoundState } from "@/components/layout/route-states";
 import { site } from "@/data/site";
 import { AuthProvider } from "@/lib/auth";
@@ -107,8 +109,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // The Arabic section (/ar) is a right-to-left page in Arabic from the first byte.
+  const arabic = useRouterState({ select: (state) => isArabicPath(state.location.pathname) });
   return (
-    <html lang="en">
+    <html lang={arabic ? "ar" : "en"} dir={arabic ? "rtl" : "ltr"}>
       <head>
         <HeadContent />
       </head>

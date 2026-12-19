@@ -37,6 +37,7 @@ export const Route = createFileRoute("/llms.txt")({
           `- [Blog](${absoluteUrl("/blog")}): Personal Finance and Practical Skills`,
           `- [Resources](${absoluteUrl("/resources")}): external resources for students in Oman (career, finance, skills, Oman-specific)`,
           `- [Get Involved](${absoluteUrl("/get-involved")}): sign up for new industry guides, practical content and ways to get involved`,
+          `- [العربية / Arabic](${absoluteUrl("/ar")}): a short Arabic section on FutureWise and Oman Vision 2040, with Arabic pages on Vision 2040 (${absoluteUrl("/ar/vision-2040")}), the industries (${absoluteUrl("/ar/industries")}) and the team (${absoluteUrl("/ar/about")})`,
           ...(posts.length
             ? [
                 "",

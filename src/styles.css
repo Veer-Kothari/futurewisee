@@ -405,3 +405,41 @@
     transform: translateX(300%);
   }
 }
+
+/* The Arabic section (/ar) and the "العربية" link: system Arabic fonts first
+   (Inter and Poppins have no Arabic letters), Latin text falls back to Inter.
+   Arabic letters join, so letter spacing stays 0. */
+@utility arabic {
+  font-family:
+    "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma,
+    var(--font-sans);
+  letter-spacing: 0;
+}
+
+[lang="ar"] h1,
+[lang="ar"] h2,
+[lang="ar"] h3 {
+  font-family:
+    "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma,
+    var(--font-display);
+  line-height: 1.35;
+}
+
+[lang="ar"] p,
+[lang="ar"] li {
+  line-height: 1.9;
+}
+
+@utility ar-nav-link {
+  font-size: 0.95rem;
+}
+
+/* The phone row of Arabic pages: all four fit at 360px, no scrollbar showing. */
+@utility ar-nav-compact {
+  padding-inline: 0.35rem;
+  font-size: 0.875rem;
+}
+
+@utility ar-scroll-row {
+  scrollbar-width: none;
+}

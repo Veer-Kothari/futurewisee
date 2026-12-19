@@ -30,6 +30,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SurveyRouteImport } from './routes/survey'
 import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
+import { Route as ArIndexRouteImport } from './routes/ar.index'
+import { Route as ArAboutRouteImport } from './routes/ar.about'
+import { Route as ArIndustriesRouteImport } from './routes/ar.industries'
+import { Route as ArVision2040RouteImport } from './routes/ar.vision-2040'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as IndustryResourcesIndexRouteImport } from './routes/industry-resources.index'
@@ -146,6 +150,26 @@ const AboutIndexRoute = AboutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AboutRoute,
 } as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArAboutRoute = ArAboutRouteImport.update({
+  id: '/ar/about',
+  path: '/ar/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArIndustriesRoute = ArIndustriesRouteImport.update({
+  id: '/ar/industries',
+  path: '/ar/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArVision2040Route = ArVision2040RouteImport.update({
+  id: '/ar/vision-2040',
+  path: '/ar/vision-2040',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -221,6 +245,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/survey': typeof SurveyRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/industries': typeof ArIndustriesRoute
+  '/ar/vision-2040': typeof ArVision2040Route
   '/blog/$slug': typeof BlogSlugRoute
   '/industry-resources/$industry': typeof IndustryResourcesIndustryRoute
   '/living-independently-and-personal-finance/linkedin': typeof LivingIndependentlyAndPersonalFinanceLinkedinRoute
@@ -228,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/living-independently-and-personal-finance/personal-finance-blog': typeof LivingIndependentlyAndPersonalFinancePersonalFinanceBlogRoute
   '/living-independently-and-personal-finance/the-practical-skills-guide': typeof LivingIndependentlyAndPersonalFinanceThePracticalSkillsGuideRoute
   '/about/': typeof AboutIndexRoute
+  '/ar/': typeof ArIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/industry-resources/': typeof IndustryResourcesIndexRoute
   '/living-independently-and-personal-finance/': typeof LivingIndependentlyAndPersonalFinanceIndexRoute
@@ -249,6 +277,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/survey': typeof SurveyRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/industries': typeof ArIndustriesRoute
+  '/ar/vision-2040': typeof ArVision2040Route
   '/blog/$slug': typeof BlogSlugRoute
   '/industry-resources/$industry': typeof IndustryResourcesIndustryRoute
   '/living-independently-and-personal-finance/linkedin': typeof LivingIndependentlyAndPersonalFinanceLinkedinRoute
@@ -256,6 +287,7 @@ export interface FileRoutesByTo {
   '/living-independently-and-personal-finance/personal-finance-blog': typeof LivingIndependentlyAndPersonalFinancePersonalFinanceBlogRoute
   '/living-independently-and-personal-finance/the-practical-skills-guide': typeof LivingIndependentlyAndPersonalFinanceThePracticalSkillsGuideRoute
   '/about': typeof AboutIndexRoute
+  '/ar': typeof ArIndexRoute
   '/blog': typeof BlogIndexRoute
   '/industry-resources': typeof IndustryResourcesIndexRoute
   '/living-independently-and-personal-finance': typeof LivingIndependentlyAndPersonalFinanceIndexRoute
@@ -282,6 +314,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/survey': typeof SurveyRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/ar/about': typeof ArAboutRoute
+  '/ar/industries': typeof ArIndustriesRoute
+  '/ar/vision-2040': typeof ArVision2040Route
   '/blog/$slug': typeof BlogSlugRoute
   '/industry-resources/$industry': typeof IndustryResourcesIndustryRoute
   '/living-independently-and-personal-finance/linkedin': typeof LivingIndependentlyAndPersonalFinanceLinkedinRoute
@@ -289,6 +324,7 @@ export interface FileRoutesById {
   '/living-independently-and-personal-finance/personal-finance-blog': typeof LivingIndependentlyAndPersonalFinancePersonalFinanceBlogRoute
   '/living-independently-and-personal-finance/the-practical-skills-guide': typeof LivingIndependentlyAndPersonalFinanceThePracticalSkillsGuideRoute
   '/about/': typeof AboutIndexRoute
+  '/ar/': typeof ArIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/industry-resources/': typeof IndustryResourcesIndexRoute
   '/living-independently-and-personal-finance/': typeof LivingIndependentlyAndPersonalFinanceIndexRoute
@@ -316,6 +352,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/survey'
     | '/terms-of-use'
+    | '/ar/about'
+    | '/ar/industries'
+    | '/ar/vision-2040'
     | '/blog/$slug'
     | '/industry-resources/$industry'
     | '/living-independently-and-personal-finance/linkedin'
@@ -323,6 +362,7 @@ export interface FileRouteTypes {
     | '/living-independently-and-personal-finance/personal-finance-blog'
     | '/living-independently-and-personal-finance/the-practical-skills-guide'
     | '/about/'
+    | '/ar/'
     | '/blog/'
     | '/industry-resources/'
     | '/living-independently-and-personal-finance/'
@@ -344,6 +384,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/survey'
     | '/terms-of-use'
+    | '/ar/about'
+    | '/ar/industries'
+    | '/ar/vision-2040'
     | '/blog/$slug'
     | '/industry-resources/$industry'
     | '/living-independently-and-personal-finance/linkedin'
@@ -351,6 +394,7 @@ export interface FileRouteTypes {
     | '/living-independently-and-personal-finance/personal-finance-blog'
     | '/living-independently-and-personal-finance/the-practical-skills-guide'
     | '/about'
+    | '/ar'
     | '/blog'
     | '/industry-resources'
     | '/living-independently-and-personal-finance'
@@ -376,6 +420,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/survey'
     | '/terms-of-use'
+    | '/ar/about'
+    | '/ar/industries'
+    | '/ar/vision-2040'
     | '/blog/$slug'
     | '/industry-resources/$industry'
     | '/living-independently-and-personal-finance/linkedin'
@@ -383,6 +430,7 @@ export interface FileRouteTypes {
     | '/living-independently-and-personal-finance/personal-finance-blog'
     | '/living-independently-and-personal-finance/the-practical-skills-guide'
     | '/about/'
+    | '/ar/'
     | '/blog/'
     | '/industry-resources/'
     | '/living-independently-and-personal-finance/'
@@ -409,6 +457,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SurveyRoute: typeof SurveyRoute
   TermsOfUseRoute: typeof TermsOfUseRoute
+  ArAboutRoute: typeof ArAboutRoute
+  ArIndustriesRoute: typeof ArIndustriesRoute
+  ArVision2040Route: typeof ArVision2040Route
+  ArIndexRoute: typeof ArIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -560,6 +612,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutIndexRouteImport
       parentRoute: typeof AboutRoute
     }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/about': {
+      id: '/ar/about'
+      path: '/ar/about'
+      fullPath: '/ar/about'
+      preLoaderRoute: typeof ArAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/industries': {
+      id: '/ar/industries'
+      path: '/ar/industries'
+      fullPath: '/ar/industries'
+      preLoaderRoute: typeof ArIndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/vision-2040': {
+      id: '/ar/vision-2040'
+      path: '/ar/vision-2040'
+      fullPath: '/ar/vision-2040'
+      preLoaderRoute: typeof ArVision2040RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/'
@@ -710,6 +790,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SurveyRoute: SurveyRoute,
   TermsOfUseRoute: TermsOfUseRoute,
+  ArAboutRoute: ArAboutRoute,
+  ArIndustriesRoute: ArIndustriesRoute,
+  ArVision2040Route: ArVision2040Route,
+  ArIndexRoute: ArIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
