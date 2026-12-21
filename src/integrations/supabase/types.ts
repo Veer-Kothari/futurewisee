@@ -133,8 +133,8 @@ export type Database = {
           mailchimp_synced_choice: boolean | null
           marketing_opt_in: boolean
           marketing_version: number
-          updated_at: string
           school: string | null
+          updated_at: string
           user_type: string | null
         }
         ComputedFields: never
@@ -152,8 +152,8 @@ export type Database = {
           mailchimp_synced_choice?: boolean | null
           marketing_opt_in?: boolean
           marketing_version?: number
-          updated_at?: string
           school?: string | null
+          updated_at?: string
           user_type?: string | null
         }
         Update: {
@@ -170,8 +170,8 @@ export type Database = {
           mailchimp_synced_choice?: boolean | null
           marketing_opt_in?: boolean
           marketing_version?: number
-          updated_at?: string
           school?: string | null
+          updated_at?: string
           user_type?: string | null
         }
         Relationships: []
