@@ -111,6 +111,58 @@ A traditional legal career starts by earning a university law degree, followed b
 - **Arbitration:** A dispute resolution process in which an appointed arbitrator or tribunal decides the dispute under the applicable rules.
 - **Oman-specific terminology:** Important local legal concepts include the Commercial Companies Law, strict Omanisation quotas, and specific regulatory approvals mandated by the Ministry of Commerce, Industry and Investment Promotion.
 
+## Expert Q&A
+
+An industry professional answered our questions and agreed to have their name and biography shown.
+
+### Jamie Gibson
+
+*Managing Partner of Dentons' Muscat office and head of the corporate practice in Muscat. He has been practicing law since 2004 and has experience working on a wide range of corporate and commercial matters including advising international and local clients on mergers and acquisitions, capital market transactions, joint ventures, corporate formations and restructurings, commercial agencies, compliance and corporate governance. Holds BA (history) and LLB degrees. Admitted to practice in Oman, England & Wales and New Zealand.*
+
+**1. What does your job involve on a typical working day?**
+
+Speaking to clients (existing and potential), co-ordinating with the Dentons corporate team to prepare advice and attending to office management tasks.
+
+**2. What made you choose law, and how did you enter the profession?**
+
+A desire for a challenging and rewarding long-term career.
+
+**3. Which areas of law are currently most interesting or important in your work? Why?**
+
+Anything with a corporate or commercial angle, because that is what we advise on and what our clients need us to be experts on.
+
+**4. What does a student often misunderstand about working as a lawyer?**
+
+That most of the time it is nothing like what they see on TV dramas.
+
+**5. Which academic subjects, skills or experiences are most useful before university?**
+
+Anything that encourages you to freely think for yourself and ask questions, challenge and debate (so no rote learning).
+
+**6. What qualifications and professional steps are required to practise in your jurisdiction?**
+
+An LLB and at least 5 years post-grad experience are now a must for non-Omani lawyers to practice in Oman.
+
+**7. How has technology, including artificial intelligence, changed legal work?**
+
+It has helped make some tasks more efficient, which benefits our clients.
+
+**8. What are the most challenging aspects of your profession?**
+
+Dealing with the practical application of certain laws by Government officials.
+
+**9. What advice would you give a student considering a legal career in Oman or internationally?**
+
+Get a law degree from a highly rated university in a common law jurisdiction.
+
+**10. If you could go back to your school years, what would you do differently to prepare for your career?**
+
+Nothing. I would have paid more attention to some of my university lecturers though.
+
+**Final advice: one thing every aspiring legal professional should know**
+
+There are no short-cuts to being a good lawyer.
+
 ## Useful Resources
 
 - [Ministry of Justice and Legal Affairs Oman](https://www.mjla.gov.om)
