@@ -148,6 +148,18 @@ function ArabicFooter() {
                 {ar.about.ways[1].title}
               </a>
             </li>
+            <li>
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                aria-label="@futurewise.oman على إنستغرام (يفتح في علامة تبويب جديدة)"
+                className={footerLink}
+              >
+                @futurewise.oman
+              </a>
+            </li>
           </ul>
         </div>
 

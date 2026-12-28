@@ -355,6 +355,18 @@ function SiteFooter({ newsletter }: { newsletter: boolean }) {
             </a>
             .
           </p>
+          <p className="mt-2 text-sm leading-7 text-primary-foreground/80">
+            Follow us on Instagram:{" "}
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="@futurewise.oman on Instagram (opens in a new tab)"
+              className="underline underline-offset-2 transition-colors hover:text-light-blue"
+            >
+              @futurewise.oman
+            </a>
+          </p>
           {newsletter ? (
             <div className="mt-8">
               <h2 className="text-base font-semibold">Get new guides by email</h2>
