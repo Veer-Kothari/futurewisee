@@ -15,7 +15,7 @@ import { pageTitle, seo } from "@/lib/seo";
 
 /** The UN asks sites that show the SDG logo or icons to give its usage guidelines on the same page. */
 const SDG_GUIDELINES_URL =
-  "https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf";
+  "https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/01/SDG_Guidelines_AUG_2019_Final.pdf";
 
 export const Route = createFileRoute("/our-impact")({
   head: () =>
@@ -76,13 +76,19 @@ function SdgIntroSection() {
             .
           </p>
         </div>
-        <img
-          src={sdgBanner}
-          alt="Sustainable Development Goals logo"
-          width={1200}
-          height={219}
-          className="h-auto w-full"
-        />
+        <div>
+          <img
+            src={sdgBanner}
+            alt="Sustainable Development Goals logo"
+            width={1200}
+            height={219}
+            className="h-auto w-full"
+          />
+          {/* The UN guidelines ask for this line when the SDG logo is used with your own. */}
+          <p className="mt-4 text-center font-medium leading-7 text-navy">
+            FutureWise supports the Sustainable Development Goals
+          </p>
+        </div>
       </div>
     </section>
   );

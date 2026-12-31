@@ -89,6 +89,7 @@ The code is ready: a build on Vercel targets Vercel automatically (checked with 
 | `/blog?category=practical-skills` | The Practical Skills Guide — FutureWise | 39 | Hands-on guidance for everyday skills that help students live more independently. | 81 |
 | `/blog/<post>` | (post title) — FutureWise | ≤ 60 | The post's short summary | ≤ 155 |
 | `/resources` | Resources — FutureWise | 22 | A curated directory of useful external sites for students and young people in Oman. | 83 |
+| `/our-impact` | Our Impact — FutureWise | 23 | How FutureWise's mission aligns with the United Nations Sustainable Development Goals and complements Oman Vision 2040. | 119 |
 | `/get-involved` | Get Involved — FutureWise | 25 | Sign up to FutureWise to get the latest industry guides, practical content and ways to get involved, for high school students in Oman. | 134 |
 | `/privacy-policy` | Privacy Policy — FutureWise | 27 | What FutureWise collects (accounts, survey answers, resource clicks, optional emails and analytics), why, and how to download or delete your data. | 146 |
 | `/terms-of-use` | Terms of Use — FutureWise | 25 | The terms for using FutureWise, a student-led educational project for high school students in Oman: accounts, acceptable use and external links. | 144 |
@@ -109,6 +110,7 @@ Everything is still editable with Lovable prompts. Useful ones:
 
 - "Add a resource to `src/data/resources.ts`: name …, description …, section …, industries …, url …" (and add its logo to `src/assets/resource-logos/<id>.png`).
 - "In `src/data/resources.ts`, add `tax` to the `industries` of Gov.om" — the resource then also appears under Useful Links on the Tax page. The industry names to use are `law`, `entrepreneurship`, `investment-banking-and-trading`, `other-finance` (Finance), `tax`, `economics` and `operations`.
+- "In `src/content/impact.ts`, change the text for SDG 5 to: …" (the Our Impact page's text; `primaryGoals` are what FutureWise contributes to now, `futureGoals` are intentions)
 - "Change the homepage hero paragraph in `src/routes/index.tsx` to: …"
 - "Hide the Tax industry from the menus: set `inMenu: false` for tax in `src/data/industries.ts`" (its page keeps working).
 - Please don't ask Lovable to rebuild the survey, the account pages or /admin — they are wired to the database and its access rules; ask Herdy instead.
