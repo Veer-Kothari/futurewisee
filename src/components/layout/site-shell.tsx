@@ -45,6 +45,7 @@ const navItems: NavItem[] = [
     ],
   },
   { label: "Resources", to: "/resources" },
+  { label: "Our Impact", to: "/our-impact" },
 ];
 
 const siteMapLinks: NavChild[] = [
@@ -53,6 +54,7 @@ const siteMapLinks: NavChild[] = [
   { label: "Industry Insights", to: "/industry-resources" },
   { label: "Blog", to: "/blog" },
   { label: "Resources", to: "/resources" },
+  { label: "Our Impact", to: "/our-impact" },
   { label: "Get Involved", to: "/get-involved" },
 ];
 

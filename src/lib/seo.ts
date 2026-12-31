@@ -174,6 +174,7 @@ export const staticRoutes = [
   "/industry-resources",
   "/blog",
   "/resources",
+  "/our-impact",
   "/get-involved",
   "/privacy-policy",
   "/terms-of-use",

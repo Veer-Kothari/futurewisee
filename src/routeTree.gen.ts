@@ -21,6 +21,7 @@ import { Route as IndustryResourcesRouteImport } from './routes/industry-resourc
 import { Route as LivingIndependentlyAndPersonalFinanceRouteImport } from './routes/living-independently-and-personal-finance'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as OurImpactRouteImport } from './routes/our-impact'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -103,6 +104,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurImpactRoute = OurImpactRouteImport.update({
+  id: '/our-impact',
+  path: '/our-impact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/living-independently-and-personal-finance': typeof LivingIndependentlyAndPersonalFinanceRouteWithChildren
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/our-impact': typeof OurImpactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -269,6 +276,7 @@ export interface FileRoutesByTo {
   '/industries': typeof IndustriesRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/our-impact': typeof OurImpactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -306,6 +314,7 @@ export interface FileRoutesById {
   '/living-independently-and-personal-finance': typeof LivingIndependentlyAndPersonalFinanceRouteWithChildren
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/our-impact': typeof OurImpactRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/living-independently-and-personal-finance'
     | '/llms.txt'
     | '/login'
+    | '/our-impact'
     | '/privacy-policy'
     | '/reset-password'
     | '/resources'
@@ -376,6 +386,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/llms.txt'
     | '/login'
+    | '/our-impact'
     | '/privacy-policy'
     | '/reset-password'
     | '/resources'
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
     | '/living-independently-and-personal-finance'
     | '/llms.txt'
     | '/login'
+    | '/our-impact'
     | '/privacy-policy'
     | '/reset-password'
     | '/resources'
@@ -449,6 +461,7 @@ export interface RootRouteChildren {
   LivingIndependentlyAndPersonalFinanceRoute: typeof LivingIndependentlyAndPersonalFinanceRouteWithChildren
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
+  OurImpactRoute: typeof OurImpactRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -547,6 +560,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-impact': {
+      id: '/our-impact'
+      path: '/our-impact'
+      fullPath: '/our-impact'
+      preLoaderRoute: typeof OurImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -782,6 +802,7 @@ const rootRouteChildren: RootRouteChildren = {
     LivingIndependentlyAndPersonalFinanceRouteWithChildren,
   LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
+  OurImpactRoute: OurImpactRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
