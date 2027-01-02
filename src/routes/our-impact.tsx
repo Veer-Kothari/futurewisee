@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import visionLogo from "@/assets/impact/oman-vision-2040.webp";
 import sdgBanner from "@/assets/impact/sdg-banner.webp";
 import {
   futureGoals,
@@ -157,26 +156,14 @@ function FutureCommitmentsSection() {
 function VisionSection() {
   return (
     <section aria-labelledby="vision-heading" className="bg-background py-16 sm:py-20">
-      <div className="site-container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div>
-          <h2 id="vision-heading" className="text-3xl font-semibold text-navy sm:text-4xl">
-            Our Connection to Oman Vision 2040
-          </h2>
-          <div className="mt-6 space-y-4 text-lg leading-8 text-charcoal/80">
-            {visionText.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-        <div className="border border-border bg-white">
-          <img
-            src={visionLogo}
-            alt="Oman Vision 2040 logo, with the slogan Moving Forward with Confidence"
-            width={1200}
-            height={600}
-            loading="lazy"
-            className="h-auto w-full"
-          />
+      <div className="site-container grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <h2 id="vision-heading" className="text-3xl font-semibold text-navy sm:text-4xl">
+          Our Connection to Oman Vision 2040
+        </h2>
+        <div className="max-w-3xl space-y-4 text-lg leading-8 text-charcoal/80">
+          {visionText.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </div>
     </section>
